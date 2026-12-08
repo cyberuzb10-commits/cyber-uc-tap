@@ -1,0 +1,74 @@
+CLICKER_WARNING_TEXT = (
+    "⚠️ <b>OGOHLANTIRISH!</b> Agar <b>auto clicker</b> yoki sun'iy tezkor bosish harakati sezilsa, "
+    f"Mini App darhol bloklanadi, to‘plangan ballar o‘chadi va <b>darhol hisobingizdan {CLICKER_PENALTY_UC} UC ayiriladi!</b>"
+)
+
+
+@dp.message(F.web_app_data)
+async def handle_mini_app_data(message: Message):
+    now = datetime.now()
+    _, _, _, _, _, _, _, free_until, banned = get_user_info(message.from_user.id)
+    if banned:
+        return
+
+    try:
+        data = json.loads(message.web_app_data.data)
+    except Exception:
+        return
+
+    action = data.get("action")
+
+    # 1) Avtokliker aniqlanganda darhol hisobdan UC ayirish
+    if action == "autoclicker_detected":
+        deducted = penalize_user_for_autoclicker(message.from_user.id, CLICKER_PENALTY_UC)
+        reason = str(data.get("reason") or "Avtokliker harakati")
+        create_order(message.from_user.id, "Kliker Jarima", f"-{deducted} UC ({reason[:40]})")
+
+        await message.answer(
+            f"🚫 <b>Auto clicker harakati sezildi!</b>\n"
+            f"Hisobingizdan darhol <b>-{deducted} UC</b> ayirildi!\n"
+            f"📌 Sabab: <i>{reason}</i>",
+            reply_markup=menu_page_1,
+            parse_mode="HTML",
+        )
+        try:
+            await bot.send_message(
+                chat_id=ADMIN_ID,
+                text=(
+                    f"🚨 <b>MINI APP AUTOCLICKER JARIMA!</b>\n"
+                    f"👤 ID: <code>{message.from_user.id}</code>\n"
+                    f"💸 Ayirilgan UC: <b>-{deducted} UC</b>\n"
+                    f"📝 Sabab: <code>{reason}</code>"
+                ),
+                parse_mode="HTML",
+            )
+        except Exception:
+            pass
+        return
+
+    # 2) Halol yig'ilgan 60 + 60 + 60 UC ni balansga qo'shish
+    if action == "claim_tap_uc":
+        if not free_until or now >= free_until:
+            await message.answer(
+                "⏳ <b>Tekin UC vaqti tugagan!</b> Yangi mukofot yozilmadi.",
+                reply_markup=menu_page_1,
+                parse_mode="HTML",
+            )
+            return
+
+        claimed_uc = int(data.get("uc_amount", 0))
+        if claimed_uc <= 0 or claimed_uc % TAP_REWARD_STEP_UC != 0 or claimed_uc > 6000:
+            return
+
+        cursor.execute(
+            "UPDATE users SET uc_balance = uc_balance + ? WHERE user_id = ?",
+            (claimed_uc, message.from_user.id),
+        )
+        conn.commit()
+        create_order(message.from_user.id, "Tekin UC Mini App", f"+{claimed_uc} UC")
+
+        await message.answer(
+            f"🎉 <b>+{claimed_uc} UC</b> balansingizga qo'shildi! (1,000 tap = 60 UC, yig‘ilib boradi)",
+            reply_markup=menu_page_1,
+            parse_mode="HTML",
+        )
