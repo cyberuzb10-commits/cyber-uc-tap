@@ -1,74 +1,463 @@
-CLICKER_WARNING_TEXT = (
-    "⚠️ <b>OGOHLANTIRISH!</b> Agar <b>auto clicker</b> yoki sun'iy tezkor bosish harakati sezilsa, "
-    f"Mini App darhol bloklanadi, to‘plangan ballar o‘chadi va <b>darhol hisobingizdan {CLICKER_PENALTY_UC} UC ayiriladi!</b>"
-)
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Strak Uc Free — Cyber UC Tap</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
 
+    body {
+      margin: 0;
+      padding: 20px 16px 32px;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2a4a 0%, #0b0f19 65%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-@dp.message(F.web_app_data)
-async def handle_mini_app_data(message: Message):
-    now = datetime.now()
-    _, _, _, _, _, _, _, free_until, banned = get_user_info(message.from_user.id)
-    if banned:
-        return
+    .top-bar {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 12px 16px;
+      backdrop-filter: blur(10px);
+    }
 
-    try:
-        data = json.loads(message.web_app_data.data)
-    except Exception:
-        return
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      color: #60a5fa;
+    }
 
-    action = data.get("action")
+    .sub-brand {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
 
-    # 1) Avtokliker aniqlanganda darhol hisobdan UC ayirish
-    if action == "autoclicker_detected":
-        deducted = penalize_user_for_autoclicker(message.from_user.id, CLICKER_PENALTY_UC)
-        reason = str(data.get("reason") or "Avtokliker harakati")
-        create_order(message.from_user.id, "Kliker Jarima", f"-{deducted} UC ({reason[:40]})")
+    .badge {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
 
-        await message.answer(
-            f"🚫 <b>Auto clicker harakati sezildi!</b>\n"
-            f"Hisobingizdan darhol <b>-{deducted} UC</b> ayirildi!\n"
-            f"📌 Sabab: <i>{reason}</i>",
-            reply_markup=menu_page_1,
-            parse_mode="HTML",
-        )
-        try:
-            await bot.send_message(
-                chat_id=ADMIN_ID,
-                text=(
-                    f"🚨 <b>MINI APP AUTOCLICKER JARIMA!</b>\n"
-                    f"👤 ID: <code>{message.from_user.id}</code>\n"
-                    f"💸 Ayirilgan UC: <b>-{deducted} UC</b>\n"
-                    f"📝 Sabab: <code>{reason}</code>"
-                ),
-                parse_mode="HTML",
-            )
-        except Exception:
-            pass
-        return
+    .timer-box {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 12px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
 
-    # 2) Halol yig'ilgan 60 + 60 + 60 UC ni balansga qo'shish
-    if action == "claim_tap_uc":
-        if not free_until or now >= free_until:
-            await message.answer(
-                "⏳ <b>Tekin UC vaqti tugagan!</b> Yangi mukofot yozilmadi.",
-                reply_markup=menu_page_1,
-                parse_mode="HTML",
-            )
-            return
+    .timer-val {
+      font-weight: 800;
+      color: #93c5fd;
+      font-variant-numeric: tabular-nums;
+    }
 
-        claimed_uc = int(data.get("uc_amount", 0))
-        if claimed_uc <= 0 or claimed_uc % TAP_REWARD_STEP_UC != 0 or claimed_uc > 6000:
-            return
+    .stats {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 16px;
+      text-align: center;
+    }
 
-        cursor.execute(
-            "UPDATE users SET uc_balance = uc_balance + ? WHERE user_id = ?",
-            (claimed_uc, message.from_user.id),
-        )
-        conn.commit()
-        create_order(message.from_user.id, "Tekin UC Mini App", f"+{claimed_uc} UC")
+    .ready-uc {
+      font-size: 42px;
+      font-weight: 800;
+      color: #fbbf24;
+      line-height: 1.1;
+    }
 
-        await message.answer(
-            f"🎉 <b>+{claimed_uc} UC</b> balansingizga qo'shildi! (1,000 tap = 60 UC, yig‘ilib boradi)",
-            reply_markup=menu_page_1,
-            parse_mode="HTML",
-        )
+    .ready-label {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    .tap-counter {
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #fbbf24);
+      transition: width 0.12s ease-out;
+    }
+
+    .tap-zone {
+      position: relative;
+      margin: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tap-btn {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 4px solid rgba(251, 191, 36, 0.55);
+      background: radial-gradient(circle at 30% 30%, #2563eb, #1e1b4b 75%);
+      box-shadow: 0 0 40px rgba(59, 130, 246, 0.45), inset 0 0 24px rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.07s ease;
+    }
+
+    .tap-btn:active {
+      transform: scale(0.94);
+    }
+
+    .tap-btn.blocked {
+      background: radial-gradient(circle at 30% 30%, #7f1d1d, #1f0a0a 80%);
+      border-color: rgba(248, 113, 113, 0.6);
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .tap-btn span.small {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fde68a;
+    }
+
+    .floating-plus {
+      position: fixed;
+      pointer-events: none;
+      font-weight: 800;
+      font-size: 20px;
+      color: #fbbf24;
+      animation: floatUp 0.75s ease-out forwards;
+      z-index: 50;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-65px) scale(1.2); }
+    }
+
+    .actions {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .claim-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      color: #0b0f19;
+      opacity: 0.45;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+    }
+
+    .claim-btn.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .claim-btn.active:active {
+      transform: scale(0.98);
+    }
+
+    .status-msg {
+      min-height: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: #93c5fd;
+      line-height: 1.35;
+    }
+
+    .status-msg.warn {
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .status-msg.danger {
+      color: #f87171;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div>
+      <div class="brand">STRAK UC FREE</div>
+      <div class="sub-brand">@cyber_usd • @StarkPubg_uz</div>
+    </div>
+    <div class="badge">500 tap = 60 UC</div>
+  </div>
+
+  <div class="timer-box">
+    <span>2 soatlik sessiya vaqti:</span>
+    <span class="timer-val" id="timerVal">02:00:00</span>
+  </div>
+
+  <div class="stats">
+    <div class="ready-uc" id="claimableUc">0 UC</div>
+    <div class="ready-label">Balansga o‘tkazishga tayyor (60 + 60 + 60...)</div>
+    <div class="tap-counter" id="tapText">Jami tap: 0 | Keyingi 60 UC gacha: 500</div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+  <div class="tap-zone">
+    <button class="tap-btn" id="tapBtn" type="button">
+      TAP UC
+      <span class="small">+1 har bosishda</span>
+    </button>
+  </div>
+
+  <div class="actions">
+    <div class="status-msg" id="statusMsg">Har 500 tap uchun 60 UC yig‘iladi (2 soatlik oyna).</div>
+    <button class="claim-btn" id="claimBtn" type="button">UC ni Balansga Qo‘shish</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const TARGET_TAPS = 500;
+    const REWARD_UC = 60;
+    const MAX_CLAIM_UC = 6000;
+    const WINDOW_DURATION_MS = 2 * 60 * 60 * 1000; // 2 soat
+    const MAX_CLICKS_PER_SEC = 18;
+    const MAX_WARNINGS = 3;
+    const VIOLATION_COOLDOWN_MS = 1200; // bitta ogohlantirishni ketma-ket 0.1s da 3 marta yubormaslik uchun
+
+    let totalTaps = Number(localStorage.getItem("cyber_uc_total_taps") || 0);
+    let claimedUcTotal = Number(localStorage.getItem("cyber_uc_claimed_total") || 0);
+    let windowEndAt = Number(localStorage.getItem("cyber_uc_window_end_at") || 0);
+    let warningCount = Number(localStorage.getItem("cyber_uc_warnings") || 0);
+    let isBlocked = localStorage.getItem("cyber_uc_blocked") === "1";
+
+    let recentClicks = [];
+    let lastViolationAt = 0;
+
+    const tapBtn = document.getElementById("tapBtn");
+    const claimBtn = document.getElementById("claimBtn");
+    const claimableUcEl = document.getElementById("claimableUc");
+    const tapTextEl = document.getElementById("tapText");
+    const progressBarEl = document.getElementById("progressBar");
+    const statusMsgEl = document.getElementById("statusMsg");
+    const timerValEl = document.getElementById("timerVal");
+
+    function ensureTwoHourWindow() {
+      const now = Date.now();
+      if (!windowEndAt || now >= windowEndAt) {
+        windowEndAt = now + WINDOW_DURATION_MS;
+        localStorage.setItem("cyber_uc_window_end_at", String(windowEndAt));
+      }
+    }
+
+    function formatHMS(ms) {
+      const clamped = Math.max(0, ms);
+      const totalSec = Math.floor(clamped / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      return [hrs, mins, secs].map((n) => String(n).padStart(2, "0")).join(":");
+    }
+
+    function updateTimer() {
+      ensureTwoHourWindow();
+      const remaining = windowEndAt - Date.now();
+      timerValEl.textContent = formatHMS(remaining);
+    }
+
+    function getClaimableUc() {
+      if (isBlocked) return 0;
+      const earnedBlocks = Math.floor(totalTaps / TARGET_TAPS);
+      const totalEarnedUc = earnedBlocks * REWARD_UC;
+      const available = Math.max(0, totalEarnedUc - claimedUcTotal);
+      return Math.min(available, MAX_CLAIM_UC);
+    }
+
+    function updateUI() {
+      const claimableUc = getClaimableUc();
+      const currentCycleTaps = totalTaps % TARGET_TAPS;
+      const remainingForNext = currentCycleTaps === 0 && totalTaps > 0 ? 0 : TARGET_TAPS - currentCycleTaps;
+      const pct = Math.min(100, (currentCycleTaps / TARGET_TAPS) * 100);
+
+      claimableUcEl.textContent = `${claimableUc} UC`;
+      tapTextEl.textContent = `Jami tap: ${totalTaps.toLocaleString()} | Keyingi 60 UC gacha: ${remainingForNext.toLocaleString()}`;
+      progressBarEl.style.width = `${pct}%`;
+
+      if (isBlocked) {
+        tapBtn.classList.add("blocked");
+        tapBtn.innerHTML = `BLOKLANDI<span class="small">3/3 qoida buzildi</span>`;
+        claimBtn.classList.remove("active");
+        claimBtn.textContent = "Bloklangan";
+        statusMsgEl.className = "status-msg danger";
+        statusMsgEl.textContent = "⛔ 3 martadan keyin bloklandingiz! Barcha yig‘ilganlar o‘chdi.";
+      } else {
+        tapBtn.classList.remove("blocked");
+        tapBtn.innerHTML = `TAP UC<span class="small">+1 har bosishda</span>`;
+        if (claimableUc >= REWARD_UC) {
+          claimBtn.classList.add("active");
+          claimBtn.textContent = `${claimableUc} UC ni Balansga Qo‘shish`;
+        } else {
+          claimBtn.classList.remove("active");
+          claimBtn.textContent = "UC ni Balansga Qo‘shish";
+        }
+      }
+
+      localStorage.setItem("cyber_uc_total_taps", String(totalTaps));
+      localStorage.setItem("cyber_uc_claimed_total", String(claimedUcTotal));
+      localStorage.setItem("cyber_uc_warnings", String(warningCount));
+      localStorage.setItem("cyber_uc_blocked", isBlocked ? "1" : "0");
+    }
+
+    function spawnFloatingText(x, y, text) {
+      const el = document.createElement("div");
+      el.className = "floating-plus";
+      el.textContent = text;
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 750);
+    }
+
+    function sendToBot(payload) {
+      if (tg && typeof tg.sendData === "function") {
+        tg.sendData(JSON.stringify(payload));
+        return true;
+      }
+      return false;
+    }
+
+    function handleFastClickViolation() {
+      const now = Date.now();
+      if (now - lastViolationAt < VIOLATION_COOLDOWN_MS) return true;
+      lastViolationAt = now;
+      recentClicks = [];
+
+      warningCount += 1;
+
+      if (warningCount < MAX_WARNINGS) {
+        updateUI();
+        statusMsgEl.className = "status-msg warn";
+        statusMsgEl.textContent = `⚠️ Eslatma (${warningCount}/${MAX_WARNINGS}): Juda tez bosmang! 3-martada bloklanasiz va yig‘ganlaringiz o‘chadi.`;
+        return true;
+      }
+
+      // 3-marta ham amal qilmasa -> bloklash, ballarni o'chirish va botga yuborish
+      isBlocked = true;
+      totalTaps = 0;
+      claimedUcTotal = 0;
+      updateUI();
+      sendToBot({
+        action: "autoclicker_detected",
+        reason: "3 marta tez bosish qoidasi buzildi (bloklandi)"
+      });
+      return true;
+    }
+
+    function checkAutoClicker() {
+      const now = Date.now();
+      recentClicks.push(now);
+      recentClicks = recentClicks.filter((t) => now - t <= 1000);
+
+      if (recentClicks.length > MAX_CLICKS_PER_SEC) {
+        return handleFastClickViolation();
+      }
+      return false;
+    }
+
+    tapBtn.addEventListener("pointerdown", (e) => {
+      if (isBlocked) return;
+      ensureTwoHourWindow();
+      if (checkAutoClicker()) return;
+
+      totalTaps += 1;
+      updateUI();
+      spawnFloatingText(e.clientX - 14, e.clientY - 24, "+1");
+    });
+
+    claimBtn.addEventListener("click", () => {
+      const claimableUc = getClaimableUc();
+      if (claimableUc < REWARD_UC || isBlocked) return;
+
+      const sent = sendToBot({
+        action: "claim_tap_uc",
+        uc_amount: claimableUc
+      });
+
+      if (sent) {
+        claimedUcTotal += claimableUc;
+        updateUI();
+        statusMsgEl.className = "status-msg";
+        statusMsgEl.textContent = `✅ ${claimableUc} UC yuborildi! Botdagi xabarni tekshiring.`;
+      } else {
+        statusMsgEl.className = "status-msg";
+        statusMsgEl.textContent = "ℹ️ Mini App ni Telegram ichidan oching.";
+      }
+    });
+
+    updateTimer();
+    updateUI();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
+  )
