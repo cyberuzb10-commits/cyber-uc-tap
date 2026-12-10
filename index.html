@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
@@ -43,8 +43,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.16;
-      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.25));
+      opacity: 0.14;
+      filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.2));
       animation: driftUc var(--dur, 14s) linear infinite;
       animation-delay: var(--delay, 0s);
     }
@@ -55,10 +55,10 @@
         opacity: 0;
       }
       14% {
-        opacity: 0.18;
+        opacity: 0.15;
       }
       86% {
-        opacity: 0.18;
+        opacity: 0.15;
       }
       100% {
         transform: translate3d(var(--drift-x, 26px), -16vh, 0) rotate(var(--rot, 16deg)) scale(var(--scale, 1));
@@ -187,8 +187,8 @@
     }
 
     .tap-btn {
-      width: 216px;
-      height: 216px;
+      width: 214px;
+      height: 214px;
       border-radius: 50%;
       border: 4px solid rgba(251, 191, 36, 0.65);
       background:
@@ -198,7 +198,7 @@
         0 14px 30px rgba(0, 0, 0, 0.72),
         inset 0 0 24px rgba(251, 191, 36, 0.15);
       color: #ffffff;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -404,28 +404,57 @@
       tg.expand();
     }
 
-    function createPubgUcSvg(sizePx = 42, uid = "ucg") {
+    function createPubgUcCardSvg(widthPx = 76, uid = "pcard") {
+      const heightPx = Math.round(widthPx * 0.64);
       return `
-        <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg width="${widthPx}" height="${heightPx}" viewBox="0 0 160 102" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id="goldGrad_${uid}" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFF3A8"/>
-              <stop offset="48%" stop-color="#F59E0B"/>
-              <stop offset="100%" stop-color="#9A3412"/>
+            <linearGradient id="metalRim_${uid}" x1="12" y1="8" x2="148" y2="94" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F7E4A6"/>
+              <stop offset="45%" stop-color="#D4AF6A"/>
+              <stop offset="100%" stop-color="#8C6730"/>
             </linearGradient>
-            <linearGradient id="innerDark_${uid}" x1="18" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#2A140A"/>
-              <stop offset="100%" stop-color="#0D0705"/>
+            <linearGradient id="cardPlate_${uid}" x1="20" y1="16" x2="140" y2="86" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#27272A"/>
+              <stop offset="55%" stop-color="#141416"/>
+              <stop offset="100%" stop-color="#09090B"/>
+            </linearGradient>
+            <linearGradient id="ucFill_${uid}" x1="36" y1="30" x2="118" y2="74" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFBEB"/>
+              <stop offset="50%" stop-color="#FDE68A"/>
+              <stop offset="100%" stop-color="#D97706"/>
             </linearGradient>
           </defs>
-          <!-- Qanot / qalqon konturi -->
-          <path d="M32 5L54 14.5V31.5C54 45.2 44.6 55.2 32 59.5C19.4 55.2 10 45.2 10 31.5V14.5L32 5Z" fill="url(#goldGrad_${uid})"/>
-          <path d="M32 9.5L50 17.3V31.2C50 42.6 42.1 51.2 32 54.9C21.9 51.2 14 42.6 14 31.2V17.3L32 9.5Z" fill="url(#innerDark_${uid})" stroke="#FBBF24" stroke-width="1.5"/>
-          <!-- Yon qanot chiziqlari -->
-          <path d="M4 22L10 25V33L4 30V22Z" fill="#FBBF24"/>
-          <path d="M60 22L54 25V33L60 30V22Z" fill="#FBBF24"/>
-          <!-- UC harflari -->
-          <text x="32" y="38" text-anchor="middle" fill="#FDE68A" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="18" letter-spacing="0.5">UC</text>
+
+          <g transform="translate(14, -4) rotate(7 80 51)" opacity="0.72">
+            <path d="M22 18L134 12L144 24L142 74L126 84L18 88L12 76L14 28Z" fill="#A17C44" stroke="#E8CFA0" stroke-width="2"/>
+            <path d="M26 24L128 19L135 28L134 69L121 77L24 80L20 71L21 32Z" fill="#17171A"/>
+          </g>
+
+          <g transform="translate(-3, 3) rotate(-5 80 51)">
+            <path d="M20 14L136 9L148 21L146 76L129 88L16 92L8 80L10 26Z" fill="url(#metalRim_${uid})" stroke="#FFF3C4" stroke-width="1.5"/>
+            <path d="M26 21L130 17L139 26L137 70L123 80L23 83L17 74L18 31Z" fill="url(#cardPlate_${uid})"/>
+
+            <text x="27" y="29" fill="#D4AF6A" font-family="Arial, sans-serif" font-weight="800" font-size="6.5" letter-spacing="0.4">PUBG MOBILE 2018-2026</text>
+            <g fill="#E5E7EB" opacity="0.85">
+              <rect x="92" y="22" width="1.4" height="7"/>
+              <rect x="95" y="22" width="0.8" height="7"/>
+              <rect x="98" y="22" width="2" height="7"/>
+              <rect x="102" y="22" width="1" height="7"/>
+              <rect x="105" y="22" width="1.8" height="7"/>
+              <rect x="109" y="22" width="0.9" height="7"/>
+              <rect x="112" y="22" width="2.2" height="7"/>
+              <rect x="116" y="22" width="1.1" height="7"/>
+              <rect x="119" y="22" width="1.6" height="7"/>
+              <rect x="123" y="22" width="0.9" height="7"/>
+            </g>
+
+            <text x="27" y="38" fill="#A1A1AA" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="7.5" letter-spacing="0.9">UNKNOWN CASH</text>
+
+            <text x="77" y="69" text-anchor="middle" fill="url(#ucFill_${uid})" stroke="#5C3B0C" stroke-width="1.2" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="34" letter-spacing="2">UC</text>
+
+            <text x="131" y="75" text-anchor="end" fill="#D4D4D8" font-family="Arial Black, sans-serif" font-weight="800" font-size="7" letter-spacing="0.8">PUBG MOBILE</text>
+          </g>
         </svg>
       `;
     }
@@ -446,22 +475,22 @@
     const isUnlocked = isUnlockedByPurchaseLink();
     const lockedCardEl = document.getElementById("lockedCard");
     const activeAppWrapEl = document.getElementById("activeAppWrap");
-    document.getElementById("lockedLogoWrap").innerHTML = createPubgUcSvg(68, "lock");
-    document.getElementById("tapLogoWrap").innerHTML = createPubgUcSvg(54, "btn");
+    document.getElementById("lockedLogoWrap").innerHTML = createPubgUcCardSvg(92, "lock");
+    document.getElementById("tapLogoWrap").innerHTML = createPubgUcCardSvg(76, "btn");
 
     const ambientLayer = document.getElementById("ambientLayer");
     for (let i = 0; i < 14; i += 1) {
       const item = document.createElement("div");
       item.className = "floating-uc-bg";
-      const size = 34 + (i % 4) * 10;
-      item.innerHTML = createPubgUcSvg(size, `bg${i}`);
+      const size = 38 + (i % 4) * 6;
+      item.innerHTML = createPubgUcCardSvg(size, `bg${i}`);
 
       const leftPct = ((i * 7.2) + ((i % 3) * 2)) % 90;
       const dur = 12 + (i % 6) * 2.6;
       const delay = -(i * 1.6);
-      const driftX = ((i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 10));
+      const driftX = ((i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 8));
       const rot = ((i % 2 === 0 ? 1 : -1) * (10 + (i % 5) * 5));
-      const scale = (0.85 + (i % 3) * 0.18).toFixed(2);
+      const scale = (0.85 + (i % 3) * 0.12).toFixed(2);
 
       item.style.left = `${leftPct}%`;
       item.style.setProperty("--dur", `${dur}s`);
@@ -546,14 +575,14 @@
 
         if (isBlocked) {
           tapBtn.classList.add("blocked");
-          tapBtn.innerHTML = `${createPubgUcSvg(44, "blk")}<span>BLOKLANDI</span><span class="small">3/3 qoida buzildi</span>`;
+          tapBtn.innerHTML = `${createPubgUcCardSvg(64, "blk")}<span>BLOKLANDI</span><span class="small">3/3 qoida buzildi</span>`;
           claimBtn.classList.remove("active");
           claimBtn.textContent = "Bloklangan";
           statusMsgEl.className = "status-msg danger";
           statusMsgEl.textContent = "⛔ 3 martadan keyin bloklandingiz! Barcha yig‘ilganlar o‘chdi.";
         } else {
           tapBtn.classList.remove("blocked");
-          tapBtn.innerHTML = `${createPubgUcSvg(54, "btn")}<span>TAP</span><span class="small">+1 har bosishda</span>`;
+          tapBtn.innerHTML = `${createPubgUcCardSvg(76, "btn")}<span>TAP</span><span class="small">+1 har bosishda</span>`;
           if (claimableUc >= REWARD_UC) {
             claimBtn.classList.add("active");
             claimBtn.textContent = `${claimableUc} UC ni Stark PUBG Hisobiga O‘tkazish`;
@@ -578,7 +607,7 @@
         for (let i = 0; i < miniCount; i += 1) {
           const badge = document.createElement("div");
           badge.className = "mini-uc-burst";
-          badge.innerHTML = createPubgUcSvg(22, `burst_${Date.now()}_${i}`);
+          badge.innerHTML = createPubgUcCardSvg(34, `burst_${Date.now()}_${i}`);
 
           const angleSpread = -150 + i * 30 + (Math.random() * 18 - 9);
           const rad = (angleSpread * Math.PI) / 180;
@@ -588,7 +617,7 @@
           const rot = (Math.random() * 46 - 23).toFixed(0);
           const dur = (0.72 + Math.random() * 0.24).toFixed(2);
 
-          badge.style.left = `${baseX - 11}px`;
+          badge.style.left = `${baseX - 17}px`;
           badge.style.top = `${baseY - 11}px`;
           badge.style.setProperty("--dx", `${dx.toFixed(1)}px`);
           badge.style.setProperty("--dy", `${dy.toFixed(1)}px`);
