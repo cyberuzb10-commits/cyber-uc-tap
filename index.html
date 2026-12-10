@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Strak Uc Free — Cyber UC Tap</title>
+  <title>Strak UC Free — Cyber UC Tap</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -19,8 +19,8 @@
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 12%, rgba(146, 64, 14, 0.34) 0%, rgba(69, 26, 3, 0.22) 34%, rgba(10, 8, 8, 0.96) 76%),
-        linear-gradient(165deg, #1a0f0a 0%, #090707 55%, #1c100b 100%);
+        radial-gradient(circle at 50% 12%, rgba(146, 64, 14, 0.36) 0%, rgba(69, 26, 3, 0.24) 36%, rgba(9, 7, 7, 0.97) 78%),
+        linear-gradient(165deg, #1b0f0a 0%, #090707 55%, #1e100a 100%);
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -43,31 +43,25 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 12px;
-      letter-spacing: 0.4px;
-      color: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(217, 119, 6, 0.14);
-      background: rgba(69, 26, 3, 0.18);
+      opacity: 0.16;
+      filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.25));
       animation: driftUc var(--dur, 14s) linear infinite;
       animation-delay: var(--delay, 0s);
     }
 
     @keyframes driftUc {
       0% {
-        transform: translate3d(0, 105vh, 0) rotate(0deg) scale(var(--scale, 1));
+        transform: translate3d(0, 108vh, 0) rotate(0deg) scale(var(--scale, 1));
         opacity: 0;
       }
-      12% {
-        opacity: 1;
+      14% {
+        opacity: 0.18;
       }
-      88% {
-        opacity: 1;
+      86% {
+        opacity: 0.18;
       }
       100% {
-        transform: translate3d(var(--drift-x, 28px), -14vh, 0) rotate(var(--rot, 18deg)) scale(var(--scale, 1));
+        transform: translate3d(var(--drift-x, 26px), -16vh, 0) rotate(var(--rot, 16deg)) scale(var(--scale, 1));
         opacity: 0;
       }
     }
@@ -76,7 +70,8 @@
     .timer-box,
     .stats,
     .tap-zone,
-    .actions {
+    .actions,
+    .locked-card {
       position: relative;
       z-index: 2;
     }
@@ -87,8 +82,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(28, 16, 11, 0.78);
-      border: 1px solid rgba(217, 119, 6, 0.28);
+      background: rgba(28, 16, 11, 0.82);
+      border: 1px solid rgba(217, 119, 6, 0.3);
       border-radius: 16px;
       padding: 12px 16px;
       backdrop-filter: blur(10px);
@@ -121,7 +116,7 @@
       width: 100%;
       max-width: 420px;
       margin-top: 12px;
-      background: rgba(38, 20, 12, 0.76);
+      background: rgba(38, 20, 12, 0.78);
       border: 1px solid rgba(180, 83, 9, 0.35);
       border-radius: 14px;
       padding: 10px 14px;
@@ -141,7 +136,7 @@
     .stats {
       width: 100%;
       max-width: 420px;
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: center;
     }
 
@@ -185,32 +180,32 @@
 
     .tap-zone {
       position: relative;
-      margin: 20px 0;
+      margin: 18px 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .tap-btn {
-      width: 214px;
-      height: 214px;
+      width: 216px;
+      height: 216px;
       border-radius: 50%;
-      border: 4px solid rgba(251, 191, 36, 0.6);
+      border: 4px solid rgba(251, 191, 36, 0.65);
       background:
         radial-gradient(circle at 30% 25%, #78350f 0%, #3b1809 48%, #120b08 88%);
       box-shadow:
-        0 0 42px rgba(180, 83, 9, 0.45),
-        0 14px 30px rgba(0, 0, 0, 0.7),
-        inset 0 0 24px rgba(251, 191, 36, 0.14);
+        0 0 44px rgba(180, 83, 9, 0.45),
+        0 14px 30px rgba(0, 0, 0, 0.72),
+        inset 0 0 24px rgba(251, 191, 36, 0.15);
       color: #ffffff;
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       transition: transform 0.07s ease;
     }
 
@@ -221,26 +216,12 @@
     .tap-btn.blocked {
       background: radial-gradient(circle at 30% 30%, #7f1d1d, #1f0a0a 80%);
       border-color: rgba(248, 113, 113, 0.6);
-      opacity: 0.65;
+      opacity: 0.7;
       cursor: not-allowed;
     }
 
-    .uc-emblem {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 5px 12px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #fbbf24, #b45309);
-      color: #140c07;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.8px;
-      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.35);
-    }
-
     .tap-btn span.small {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       color: #fde68a;
     }
@@ -251,14 +232,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 3px 7px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      color: #180e07;
-      background: linear-gradient(135deg, #fde68a, #f59e0b);
-      box-shadow: 0 2px 10px rgba(251, 191, 36, 0.45);
+      filter: drop-shadow(0 3px 10px rgba(251, 191, 36, 0.55));
       animation: burstUc var(--dur, 0.85s) cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
       z-index: 60;
     }
@@ -266,15 +240,15 @@
     @keyframes burstUc {
       0% {
         opacity: 1;
-        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.75);
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(0.72);
       }
       55% {
         opacity: 1;
-        transform: translate3d(calc(var(--dx, 0px) * 0.75), calc(var(--dy, -55px) * 0.75), 0) rotate(calc(var(--rot, 15deg) * 0.6)) scale(1.08);
+        transform: translate3d(calc(var(--dx, 0px) * 0.75), calc(var(--dy, -55px) * 0.75), 0) rotate(calc(var(--rot, 15deg) * 0.6)) scale(1.1);
       }
       100% {
         opacity: 0;
-        transform: translate3d(var(--dx, 0px), var(--dy, -85px), 0) rotate(var(--rot, 24deg)) scale(0.85);
+        transform: translate3d(var(--dx, 0px), var(--dy, -88px), 0) rotate(var(--rot, 24deg)) scale(0.85);
       }
     }
 
@@ -327,6 +301,48 @@
       color: #f87171;
       font-weight: 700;
     }
+
+    .locked-card {
+      margin: auto 0;
+      width: 100%;
+      max-width: 400px;
+      background: rgba(28, 15, 10, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .locked-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-top: 12px;
+    }
+
+    .locked-text {
+      font-size: 14px;
+      color: #e5d6c5;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    .back-bot-btn {
+      margin-top: 18px;
+      display: inline-block;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #b45309, #f59e0b);
+      color: #120b07;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -335,36 +351,50 @@
   <div class="top-bar">
     <div>
       <div class="brand">STRAK UC FREE</div>
-      <div class="sub-brand">@cyber_usd • @StarkPubg_uz</div>
+      <div class="sub-brand">@cyber_usd • @StarkPubgm_bot</div>
     </div>
     <div class="badge">1k tap = 60 UC</div>
   </div>
 
-  <div class="timer-box">
-    <span>1 soatlik sessiya vaqti:</span>
-    <span class="timer-val" id="timerVal">01:00:00</span>
-  </div>
-
-  <div class="stats">
-    <div class="ready-uc" id="claimableUc">0 UC</div>
-    <div class="ready-label">Stark PUBG hisobiga o‘tkazishga tayyor (60 + 60 + 60...)</div>
-    <div class="tap-counter" id="tapText">Jami tap: 0 | Keyingi 60 UC gacha: 1,000</div>
-    <div class="progress-wrap">
-      <div class="progress-bar" id="progressBar"></div>
+  <!-- 1,000 UC xarid qilinmaguncha faol bo'lmaydigan holat -->
+  <div class="locked-card" id="lockedCard">
+    <div id="lockedLogoWrap"></div>
+    <div class="locked-title">Mini App Hali Faol Emas</div>
+    <div class="locked-text">
+      Ushbu Mini App faqat botdagi <b>jami UC xaridingiz 1,000 UC ga yetganda</b> ochiladi.
+      1,000 UC xarid qilganingizdan so‘ng bot sizga maxsus kirish havolasini yuboradi va o‘sha havola orqali kirib ishlata olasiz.
     </div>
+    <a class="back-bot-btn" href="https://t.me/StarkPubgm_bot">Botga Qaytish</a>
   </div>
 
-  <div class="tap-zone">
-    <button class="tap-btn" id="tapBtn" type="button">
-      <span class="uc-emblem">UC</span>
-      <span>TAP</span>
-      <span class="small">+1 har bosishda</span>
-    </button>
-  </div>
+  <!-- 1,000 UC xarid tasdiqlangandan keyin ishlaydigan asosiy interfeys -->
+  <div id="activeAppWrap" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+    <div class="timer-box">
+      <span>1 soatlik sessiya vaqti:</span>
+      <span class="timer-val" id="timerVal">01:00:00</span>
+    </div>
 
-  <div class="actions">
-    <div class="status-msg" id="statusMsg">Har 1,000 tap uchun 60 UC Stark PUBG hisobiga tushadi (1 soat).</div>
-    <button class="claim-btn" id="claimBtn" type="button">Stark PUBG Hisobiga O‘tkazish</button>
+    <div class="stats">
+      <div class="ready-uc" id="claimableUc">0 UC</div>
+      <div class="ready-label">Stark PUBG hisobiga o‘tkazishga tayyor (60 + 60 + 60...)</div>
+      <div class="tap-counter" id="tapText">Jami tap: 0 | Keyingi 60 UC gacha: 1,000</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="tap-zone">
+      <button class="tap-btn" id="tapBtn" type="button">
+        <span id="tapLogoWrap"></span>
+        <span>TAP</span>
+        <span class="small">+1 har bosishda</span>
+      </button>
+    </div>
+
+    <div class="actions">
+      <div class="status-msg" id="statusMsg">Har 1,000 tap uchun 60 UC Stark PUBG hisobiga tushadi (1 soat).</div>
+      <button class="claim-btn" id="claimBtn" type="button">Stark PUBG Hisobiga O‘tkazish</button>
+    </div>
   </div>
 
   <script>
@@ -374,232 +404,282 @@
       tg.expand();
     }
 
-    const TARGET_TAPS = 1000;
-    const REWARD_UC = 60;
-    const MAX_CLAIM_UC = 6000;
-    const WINDOW_DURATION_MS = 1 * 60 * 60 * 1000; // 1 soat
-    const MAX_CLICKS_PER_SEC = 18;
-    const MAX_WARNINGS = 3;
-    const VIOLATION_COOLDOWN_MS = 1200;
+    function createPubgUcSvg(sizePx = 42, uid = "ucg") {
+      return `
+        <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldGrad_${uid}" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF3A8"/>
+              <stop offset="48%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#9A3412"/>
+            </linearGradient>
+            <linearGradient id="innerDark_${uid}" x1="18" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2A140A"/>
+              <stop offset="100%" stop-color="#0D0705"/>
+            </linearGradient>
+          </defs>
+          <!-- Qanot / qalqon konturi -->
+          <path d="M32 5L54 14.5V31.5C54 45.2 44.6 55.2 32 59.5C19.4 55.2 10 45.2 10 31.5V14.5L32 5Z" fill="url(#goldGrad_${uid})"/>
+          <path d="M32 9.5L50 17.3V31.2C50 42.6 42.1 51.2 32 54.9C21.9 51.2 14 42.6 14 31.2V17.3L32 9.5Z" fill="url(#innerDark_${uid})" stroke="#FBBF24" stroke-width="1.5"/>
+          <!-- Yon qanot chiziqlari -->
+          <path d="M4 22L10 25V33L4 30V22Z" fill="#FBBF24"/>
+          <path d="M60 22L54 25V33L60 30V22Z" fill="#FBBF24"/>
+          <!-- UC harflari -->
+          <text x="32" y="38" text-anchor="middle" fill="#FDE68A" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="18" letter-spacing="0.5">UC</text>
+        </svg>
+      `;
+    }
 
-    let totalTaps = Number(localStorage.getItem("cyber_uc_total_taps") || 0);
-    let claimedUcTotal = Number(localStorage.getItem("cyber_uc_claimed_total") || 0);
-    let windowEndAt = Number(localStorage.getItem("cyber_uc_window_end_at") || 0);
-    let warningCount = Number(localStorage.getItem("cyber_uc_warnings") || 0);
-    let isBlocked = localStorage.getItem("cyber_uc_blocked") === "1";
+    function isUnlockedByPurchaseLink() {
+      const params = new URLSearchParams(window.location.search);
+      const queryUnlock = params.get("unlocked") === "1" || params.get("uc_1000") === "1";
+      const startParam = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param ? String(tg.initDataUnsafe.start_param) : "";
+      const tgUnlock = startParam.includes("unlock1000") || startParam.includes("uc1000");
 
-    let recentClicks = [];
-    let lastViolationAt = 0;
+      if (queryUnlock || tgUnlock) {
+        localStorage.setItem("cyber_uc_1000_unlocked", "1");
+        return true;
+      }
+      return localStorage.getItem("cyber_uc_1000_unlocked") === "1";
+    }
+
+    const isUnlocked = isUnlockedByPurchaseLink();
+    const lockedCardEl = document.getElementById("lockedCard");
+    const activeAppWrapEl = document.getElementById("activeAppWrap");
+    document.getElementById("lockedLogoWrap").innerHTML = createPubgUcSvg(68, "lock");
+    document.getElementById("tapLogoWrap").innerHTML = createPubgUcSvg(54, "btn");
 
     const ambientLayer = document.getElementById("ambientLayer");
-    const tapBtn = document.getElementById("tapBtn");
-    const claimBtn = document.getElementById("claimBtn");
-    const claimableUcEl = document.getElementById("claimableUc");
-    const tapTextEl = document.getElementById("tapText");
-    const progressBarEl = document.getElementById("progressBar");
-    const statusMsgEl = document.getElementById("statusMsg");
-    const timerValEl = document.getElementById("timerVal");
+    for (let i = 0; i < 14; i += 1) {
+      const item = document.createElement("div");
+      item.className = "floating-uc-bg";
+      const size = 34 + (i % 4) * 10;
+      item.innerHTML = createPubgUcSvg(size, `bg${i}`);
 
-    function initFloatingUcBackground() {
-      const count = 16;
-      for (let i = 0; i < count; i += 1) {
-        const item = document.createElement("div");
-        item.className = "floating-uc-bg";
-        item.textContent = "UC";
-        const leftPct = ((i * 6.5) + ((i % 3) * 2.5)) % 92;
-        const dur = 11 + (i % 7) * 2.5;
-        const delay = -(i * 1.4);
-        const driftX = ((i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 12));
-        const rot = ((i % 2 === 0 ? 1 : -1) * (12 + (i % 5) * 6));
-        const scale = (0.8 + (i % 4) * 0.16).toFixed(2);
+      const leftPct = ((i * 7.2) + ((i % 3) * 2)) % 90;
+      const dur = 12 + (i % 6) * 2.6;
+      const delay = -(i * 1.6);
+      const driftX = ((i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 10));
+      const rot = ((i % 2 === 0 ? 1 : -1) * (10 + (i % 5) * 5));
+      const scale = (0.85 + (i % 3) * 0.18).toFixed(2);
 
-        item.style.left = `${leftPct}%`;
-        item.style.setProperty("--dur", `${dur}s`);
-        item.style.setProperty("--delay", `${delay}s`);
-        item.style.setProperty("--drift-x", `${driftX}px`);
-        item.style.setProperty("--rot", `${rot}deg`);
-        item.style.setProperty("--scale", scale);
-        ambientLayer.appendChild(item);
-      }
+      item.style.left = `${leftPct}%`;
+      item.style.setProperty("--dur", `${dur}s`);
+      item.style.setProperty("--delay", `${delay}s`);
+      item.style.setProperty("--drift-x", `${driftX}px`);
+      item.style.setProperty("--rot", `${rot}deg`);
+      item.style.setProperty("--scale", scale);
+      ambientLayer.appendChild(item);
     }
 
-    function ensureOneHourWindow() {
-      const now = Date.now();
-      if (!windowEndAt || now >= windowEndAt) {
-        windowEndAt = now + WINDOW_DURATION_MS;
-        localStorage.setItem("cyber_uc_window_end_at", String(windowEndAt));
-      }
-    }
+    if (!isUnlocked) {
+      lockedCardEl.classList.remove("hidden");
+      activeAppWrapEl.classList.add("hidden");
+    } else {
+      lockedCardEl.classList.add("hidden");
+      activeAppWrapEl.classList.remove("hidden");
 
-    function formatHMS(ms) {
-      const clamped = Math.max(0, ms);
-      const totalSec = Math.floor(clamped / 1000);
-      const hrs = Math.floor(totalSec / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
-      return [hrs, mins, secs].map((n) => String(n).padStart(2, "0")).join(":");
-    }
+      const TARGET_TAPS = 1000;
+      const REWARD_UC = 60;
+      const MAX_CLAIM_UC = 6000;
+      const WINDOW_DURATION_MS = 1 * 60 * 60 * 1000;
+      const MAX_CLICKS_PER_SEC = 18;
+      const MAX_WARNINGS = 3;
+      const VIOLATION_COOLDOWN_MS = 1200;
 
-    function updateTimer() {
-      ensureOneHourWindow();
-      const remaining = windowEndAt - Date.now();
-      timerValEl.textContent = formatHMS(remaining);
-    }
+      let totalTaps = Number(localStorage.getItem("cyber_uc_total_taps") || 0);
+      let claimedUcTotal = Number(localStorage.getItem("cyber_uc_claimed_total") || 0);
+      let windowEndAt = Number(localStorage.getItem("cyber_uc_window_end_at") || 0);
+      let warningCount = Number(localStorage.getItem("cyber_uc_warnings") || 0);
+      let isBlocked = localStorage.getItem("cyber_uc_blocked") === "1";
 
-    function getClaimableUc() {
-      if (isBlocked) return 0;
-      const earnedBlocks = Math.floor(totalTaps / TARGET_TAPS);
-      const totalEarnedUc = earnedBlocks * REWARD_UC;
-      const available = Math.max(0, totalEarnedUc - claimedUcTotal);
-      return Math.min(available, MAX_CLAIM_UC);
-    }
+      let recentClicks = [];
+      let lastViolationAt = 0;
 
-    function updateUI() {
-      const claimableUc = getClaimableUc();
-      const currentCycleTaps = totalTaps % TARGET_TAPS;
-      const remainingForNext = currentCycleTaps === 0 && totalTaps > 0 ? 0 : TARGET_TAPS - currentCycleTaps;
-      const pct = Math.min(100, (currentCycleTaps / TARGET_TAPS) * 100);
+      const tapBtn = document.getElementById("tapBtn");
+      const claimBtn = document.getElementById("claimBtn");
+      const claimableUcEl = document.getElementById("claimableUc");
+      const tapTextEl = document.getElementById("tapText");
+      const progressBarEl = document.getElementById("progressBar");
+      const statusMsgEl = document.getElementById("statusMsg");
+      const timerValEl = document.getElementById("timerVal");
 
-      claimableUcEl.textContent = `${claimableUc} UC`;
-      tapTextEl.textContent = `Jami tap: ${totalTaps.toLocaleString()} | Keyingi 60 UC gacha: ${remainingForNext.toLocaleString()}`;
-      progressBarEl.style.width = `${pct}%`;
-
-      if (isBlocked) {
-        tapBtn.classList.add("blocked");
-        tapBtn.innerHTML = `<span class="uc-emblem">UC</span><span>BLOKLANDI</span><span class="small">3/3 qoida buzildi</span>`;
-        claimBtn.classList.remove("active");
-        claimBtn.textContent = "Bloklangan";
-        statusMsgEl.className = "status-msg danger";
-        statusMsgEl.textContent = "⛔ 3 martadan keyin bloklandingiz! Barcha yig‘ilganlar o‘chdi.";
-      } else {
-        tapBtn.classList.remove("blocked");
-        tapBtn.innerHTML = `<span class="uc-emblem">UC</span><span>TAP</span><span class="small">+1 har bosishda</span>`;
-        if (claimableUc >= REWARD_UC) {
-          claimBtn.classList.add("active");
-          claimBtn.textContent = `${claimableUc} UC ni Stark PUBG Hisobiga O‘tkazish`;
-        } else {
-          claimBtn.classList.remove("active");
-          claimBtn.textContent = "Stark PUBG Hisobiga O‘tkazish";
+      function ensureOneHourWindow() {
+        const now = Date.now();
+        if (!windowEndAt || now >= windowEndAt) {
+          windowEndAt = now + WINDOW_DURATION_MS;
+          localStorage.setItem("cyber_uc_window_end_at", String(windowEndAt));
         }
       }
 
-      localStorage.setItem("cyber_uc_total_taps", String(totalTaps));
-      localStorage.setItem("cyber_uc_claimed_total", String(claimedUcTotal));
-      localStorage.setItem("cyber_uc_warnings", String(warningCount));
-      localStorage.setItem("cyber_uc_blocked", isBlocked ? "1" : "0");
-    }
-
-    function spawnMiniUcIcons(originX, originY) {
-      const rect = tapBtn.getBoundingClientRect();
-      const baseX = originX && originX > 0 ? originX : rect.left + rect.width / 2;
-      const baseY = originY && originY > 0 ? originY : rect.top + rect.height / 2;
-
-      const miniCount = 5;
-      for (let i = 0; i < miniCount; i += 1) {
-        const badge = document.createElement("div");
-        badge.className = "mini-uc-burst";
-        badge.textContent = "UC";
-
-        const angleSpread = -150 + i * 30 + (Math.random() * 18 - 9);
-        const rad = (angleSpread * Math.PI) / 180;
-        const dist = 52 + Math.random() * 34;
-        const dx = Math.cos(rad) * dist;
-        const dy = Math.sin(rad) * dist - 18;
-        const rot = (Math.random() * 46 - 23).toFixed(0);
-        const dur = (0.7 + Math.random() * 0.25).toFixed(2);
-
-        badge.style.left = `${baseX - 14}px`;
-        badge.style.top = `${baseY - 12}px`;
-        badge.style.setProperty("--dx", `${dx.toFixed(1)}px`);
-        badge.style.setProperty("--dy", `${dy.toFixed(1)}px`);
-        badge.style.setProperty("--rot", `${rot}deg`);
-        badge.style.setProperty("--dur", `${dur}s`);
-
-        document.body.appendChild(badge);
-        setTimeout(() => badge.remove(), Number(dur) * 1000 + 60);
+      function formatHMS(ms) {
+        const clamped = Math.max(0, ms);
+        const totalSec = Math.floor(clamped / 1000);
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        return [hrs, mins, secs].map((n) => String(n).padStart(2, "0")).join(":");
       }
-    }
 
-    function sendToBot(payload) {
-      if (tg && typeof tg.sendData === "function") {
-        tg.sendData(JSON.stringify(payload));
+      function updateTimer() {
+        ensureOneHourWindow();
+        timerValEl.textContent = formatHMS(windowEndAt - Date.now());
+      }
+
+      function getClaimableUc() {
+        if (isBlocked) return 0;
+        const earnedBlocks = Math.floor(totalTaps / TARGET_TAPS);
+        const totalEarnedUc = earnedBlocks * REWARD_UC;
+        const available = Math.max(0, totalEarnedUc - claimedUcTotal);
+        return Math.min(available, MAX_CLAIM_UC);
+      }
+
+      function updateUI() {
+        const claimableUc = getClaimableUc();
+        const currentCycleTaps = totalTaps % TARGET_TAPS;
+        const remainingForNext = currentCycleTaps === 0 && totalTaps > 0 ? 0 : TARGET_TAPS - currentCycleTaps;
+        const pct = Math.min(100, (currentCycleTaps / TARGET_TAPS) * 100);
+
+        claimableUcEl.textContent = `${claimableUc} UC`;
+        tapTextEl.textContent = `Jami tap: ${totalTaps.toLocaleString()} | Keyingi 60 UC gacha: ${remainingForNext.toLocaleString()}`;
+        progressBarEl.style.width = `${pct}%`;
+
+        if (isBlocked) {
+          tapBtn.classList.add("blocked");
+          tapBtn.innerHTML = `${createPubgUcSvg(44, "blk")}<span>BLOKLANDI</span><span class="small">3/3 qoida buzildi</span>`;
+          claimBtn.classList.remove("active");
+          claimBtn.textContent = "Bloklangan";
+          statusMsgEl.className = "status-msg danger";
+          statusMsgEl.textContent = "⛔ 3 martadan keyin bloklandingiz! Barcha yig‘ilganlar o‘chdi.";
+        } else {
+          tapBtn.classList.remove("blocked");
+          tapBtn.innerHTML = `${createPubgUcSvg(54, "btn")}<span>TAP</span><span class="small">+1 har bosishda</span>`;
+          if (claimableUc >= REWARD_UC) {
+            claimBtn.classList.add("active");
+            claimBtn.textContent = `${claimableUc} UC ni Stark PUBG Hisobiga O‘tkazish`;
+          } else {
+            claimBtn.classList.remove("active");
+            claimBtn.textContent = "Stark PUBG Hisobiga O‘tkazish";
+          }
+        }
+
+        localStorage.setItem("cyber_uc_total_taps", String(totalTaps));
+        localStorage.setItem("cyber_uc_claimed_total", String(claimedUcTotal));
+        localStorage.setItem("cyber_uc_warnings", String(warningCount));
+        localStorage.setItem("cyber_uc_blocked", isBlocked ? "1" : "0");
+      }
+
+      function spawnMiniUcIcons(originX, originY) {
+        const rect = tapBtn.getBoundingClientRect();
+        const baseX = originX && originX > 0 ? originX : rect.left + rect.width / 2;
+        const baseY = originY && originY > 0 ? originY : rect.top + rect.height / 2;
+
+        const miniCount = 5;
+        for (let i = 0; i < miniCount; i += 1) {
+          const badge = document.createElement("div");
+          badge.className = "mini-uc-burst";
+          badge.innerHTML = createPubgUcSvg(22, `burst_${Date.now()}_${i}`);
+
+          const angleSpread = -150 + i * 30 + (Math.random() * 18 - 9);
+          const rad = (angleSpread * Math.PI) / 180;
+          const dist = 54 + Math.random() * 36;
+          const dx = Math.cos(rad) * dist;
+          const dy = Math.sin(rad) * dist - 18;
+          const rot = (Math.random() * 46 - 23).toFixed(0);
+          const dur = (0.72 + Math.random() * 0.24).toFixed(2);
+
+          badge.style.left = `${baseX - 11}px`;
+          badge.style.top = `${baseY - 11}px`;
+          badge.style.setProperty("--dx", `${dx.toFixed(1)}px`);
+          badge.style.setProperty("--dy", `${dy.toFixed(1)}px`);
+          badge.style.setProperty("--rot", `${rot}deg`);
+          badge.style.setProperty("--dur", `${dur}s`);
+
+          document.body.appendChild(badge);
+          setTimeout(() => badge.remove(), Number(dur) * 1000 + 60);
+        }
+      }
+
+      function sendToBot(payload) {
+        if (tg && typeof tg.sendData === "function") {
+          tg.sendData(JSON.stringify(payload));
+          return true;
+        }
+        return false;
+      }
+
+      function handleFastClickViolation() {
+        const now = Date.now();
+        if (now - lastViolationAt < VIOLATION_COOLDOWN_MS) return true;
+        lastViolationAt = now;
+        recentClicks = [];
+
+        warningCount += 1;
+
+        if (warningCount < MAX_WARNINGS) {
+          updateUI();
+          statusMsgEl.className = "status-msg warn";
+          statusMsgEl.textContent = `⚠️ Eslatma (${warningCount}/${MAX_WARNINGS}): Juda tez bosmang! 3-martada bloklanasiz va yig‘ganlaringiz o‘chadi.`;
+          return true;
+        }
+
+        isBlocked = true;
+        totalTaps = 0;
+        claimedUcTotal = 0;
+        updateUI();
+        sendToBot({
+          action: "autoclicker_detected",
+          reason: "3 marta tez bosish qoidasi buzildi (bloklandi)"
+        });
         return true;
       }
-      return false;
-    }
 
-    function handleFastClickViolation() {
-      const now = Date.now();
-      if (now - lastViolationAt < VIOLATION_COOLDOWN_MS) return true;
-      lastViolationAt = now;
-      recentClicks = [];
+      function checkAutoClicker() {
+        const now = Date.now();
+        recentClicks.push(now);
+        recentClicks = recentClicks.filter((t) => now - t <= 1000);
 
-      warningCount += 1;
+        if (recentClicks.length > MAX_CLICKS_PER_SEC) {
+          return handleFastClickViolation();
+        }
+        return false;
+      }
 
-      if (warningCount < MAX_WARNINGS) {
+      tapBtn.addEventListener("pointerdown", (e) => {
+        if (isBlocked) return;
+        ensureOneHourWindow();
+        if (checkAutoClicker()) return;
+
+        totalTaps += 1;
         updateUI();
-        statusMsgEl.className = "status-msg warn";
-        statusMsgEl.textContent = `⚠️ Eslatma (${warningCount}/${MAX_WARNINGS}): Juda tez bosmang! 3-martada bloklanasiz va yig‘ganlaringiz o‘chadi.`;
-        return true;
-      }
-
-      isBlocked = true;
-      totalTaps = 0;
-      claimedUcTotal = 0;
-      updateUI();
-      sendToBot({
-        action: "autoclicker_detected",
-        reason: "3 marta tez bosish qoidasi buzildi (bloklandi)"
-      });
-      return true;
-    }
-
-    function checkAutoClicker() {
-      const now = Date.now();
-      recentClicks.push(now);
-      recentClicks = recentClicks.filter((t) => now - t <= 1000);
-
-      if (recentClicks.length > MAX_CLICKS_PER_SEC) {
-        return handleFastClickViolation();
-      }
-      return false;
-    }
-
-    tapBtn.addEventListener("pointerdown", (e) => {
-      if (isBlocked) return;
-      ensureOneHourWindow();
-      if (checkAutoClicker()) return;
-
-      totalTaps += 1;
-      updateUI();
-      spawnMiniUcIcons(e.clientX, e.clientY);
-    });
-
-    claimBtn.addEventListener("click", () => {
-      const claimableUc = getClaimableUc();
-      if (claimableUc < REWARD_UC || isBlocked) return;
-
-      const sent = sendToBot({
-        action: "claim_tap_uc",
-        uc_amount: claimableUc,
-        target_bot: "StarkPubg"
+        spawnMiniUcIcons(e.clientX, e.clientY);
       });
 
-      if (sent) {
-        claimedUcTotal += claimableUc;
-        updateUI();
-        statusMsgEl.className = "status-msg";
-        statusMsgEl.textContent = `✅ ${claimableUc} UC Stark PUBG hisobiga yuborildi! Botdagi xabarni tekshiring.`;
-      } else {
-        statusMsgEl.className = "status-msg";
-        statusMsgEl.textContent = "ℹ️ Mini App ni Telegram ichidan oching.";
-      }
-    });
+      claimBtn.addEventListener("click", () => {
+        const claimableUc = getClaimableUc();
+        if (claimableUc < REWARD_UC || isBlocked) return;
 
-    initFloatingUcBackground();
-    updateTimer();
-    updateUI();
-    setInterval(updateTimer, 1000);
+        const sent = sendToBot({
+          action: "claim_tap_uc",
+          uc_amount: claimableUc,
+          target_bot: "StarkPubgm_bot"
+        });
+
+        if (sent) {
+          claimedUcTotal += claimableUc;
+          updateUI();
+          statusMsgEl.className = "status-msg";
+          statusMsgEl.textContent = `✅ ${claimableUc} UC Stark PUBG hisobiga yuborildi! Botdagi xabarni tekshiring.`;
+        } else {
+          statusMsgEl.className = "status-msg";
+          statusMsgEl.textContent = "ℹ️ Mini App ni Telegram ichidan oching.";
+        }
+      });
+
+      updateTimer();
+      updateUI();
+      setInterval(updateTimer, 1000);
+    }
   </script>
 </body>
 </html>
